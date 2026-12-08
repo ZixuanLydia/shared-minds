@@ -2,7 +2,7 @@
 
 NYU ITP / IMA · Shared Minds · Zixuan Wang
 
-**[Open the working project](https://memory-garden-chi.vercel.app/)** · [Project page](https://zixuanlydia.github.io/Shares-Mindes/final-project/) · [Submitted source code](source/)
+**[Open the working project](https://memory-garden-chi.vercel.app/)** · [Project page](https://zixuanlydia.github.io/Shares-Mindes/final-project/) · [Source code](source/)
 
 ## What it is
 
@@ -47,9 +47,9 @@ The live project and screenshots above are the demonstration materials included 
 
 ## Source code and local preview
 
-The complete course source snapshot is in [`source/`](source/). It is based on the maintained app's commit [`d64090d2492b9b8698ca3be1ecf5dddefb28bb3d`](https://github.com/ZixuanLydia/memory-garden/commit/d64090d2492b9b8698ca3be1ecf5dddefb28bb3d), submitted on December 8, 2026. The maintained repository is currently private; the code in this course folder can be viewed directly without access to that repository.
+The maintained application source is in [`source/`](source/). This is the code used by the working Vercel website. Edit the application here and push reviewed changes to this repository's `main` branch to publish updates through the existing `memory-garden` Vercel project. The website remains **https://memory-garden-chi.vercel.app/**.
 
-The snapshot preserves all 84 tracked project files. The support email in `source/firebase/auth.firebase.json` is replaced with an example address for publication. No private memories, account tokens, server secrets, or runtime databases are included.
+The folder includes the browser source, Python AI routes, Firebase source configuration, deployment settings, and bundled assets. The support email in `source/firebase/auth.firebase.json` uses an example address for publication. No private memories, account tokens, server secrets, or runtime databases are included.
 
 To preview the garden, run from this `final-project` folder:
 
@@ -59,7 +59,9 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory source/public
 
 Then open **http://localhost:8000/**. This static preview renders the garden; it does not run the Python AI routes. Use the working Vercel website for the complete experience.
 
-For a separate full-stack deployment, use `source/` as the project root and `public` as its output directory. Set up your own Firebase project and server-only OpenAI credentials, and replace the example support address and public Firebase configuration. See the included [source README](source/README.md) and [deployment notes](source/docs/DEPLOYMENT.md) for the original project's configuration. Publishing this course folder does not reconnect or redeploy the maintained website.
+The existing Vercel project uses **`final-project/source` as its Root Directory** and **`public` as its Output Directory**. It deploys the browser and Python API together. GitHub Pages publishes this project's presentation page; the full interactive application and AI routes run on Vercel. See the [source README](source/README.md) and [deployment notes](source/docs/DEPLOYMENT.md) for maintenance and full-stack preview instructions.
+
+To make a separate deployment of your own, set up your own Firebase project and server-only OpenAI credentials, then replace the example support address and public Firebase configuration.
 
 ## Asset credits
 

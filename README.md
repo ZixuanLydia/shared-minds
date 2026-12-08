@@ -6,7 +6,7 @@ Weekly projects and experiments for the Shares Mindes course.
 
 ## Projects
 
-- **Final Project — Memory Garden**: a personal 3D glass garden for everyday memories, with editable AI reflections, optional hand gestures, and private account sync. [Open Memory Garden](https://memory-garden-chi.vercel.app/) · [Project page](https://zixuanlydia.github.io/Shares-Mindes/final-project/) · [Final project documentation](final-project/README.md) · [Submitted source code](final-project/source/).
+- **Final Project — Memory Garden**: a personal 3D glass garden for everyday memories, with editable AI reflections, optional hand gestures, and private account sync. [Open Memory Garden](https://memory-garden-chi.vercel.app/) · [Project page](https://zixuanlydia.github.io/Shares-Mindes/final-project/) · [Final project documentation](final-project/README.md) · [Source code](final-project/source/).
 
 - **Earlier prototype — Secret Garden**: an immersive glass garden of shared thoughts, with hand-controlled blooming, semantic discovery, flower fusion and growth replay. [Open Secret Garden](https://zixuanlydia.github.io/Shares-Mindes/secret-garden/) · [Project overview](secret-garden/README.md) · [Source code](secret-garden/) · [Screenshots and audit](secret-garden/outputs/Secret%20Garden%20V1%20Audit.md). The public demo saves flowers in each browser. The included Python service separately supports local or Wi-Fi sharing.
 
@@ -27,5 +27,5 @@ From this folder, run `python3 -m http.server 8000`, then visit `http://localhos
 
 The weekly collage projects use materials generated in advance, with no live AI model call. Week 3 is browser-local. Week 4 keeps a local draft and uploads scene data and embedded images to Firebase only when the visitor saves to cloud or publishes a share. Shared snapshots are readable by anyone with the link; private drafts are not. Visitor creations are not uploaded to GitHub.
 
-Memory Garden is the current final project. Its working website runs on Vercel, with server-side AI routes and Firebase for optional private account sync. The `final-project/source/` folder is a course submission snapshot; ongoing website updates come from the separate maintained Memory Garden repository. See the [final project documentation](final-project/README.md) for the demo, screenshots, source version, and local preview instructions.
+Memory Garden is the current final project. Its maintained application source lives in `final-project/source/`. The `main` branch of this repository feeds the existing Vercel `memory-garden` project, with `final-project/source` as the project root and `public` as the output directory. The working website stays at https://memory-garden-chi.vercel.app/, with server-side AI routes and Firebase for optional private account sync. GitHub Pages publishes the course presentation page and weekly projects. See the [final project documentation](final-project/README.md) for the demo, screenshots, and local preview instructions.
 

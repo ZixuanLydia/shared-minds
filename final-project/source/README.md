@@ -21,7 +21,7 @@ Guest memories stay in that browser. Account memories sync privately after verif
 - `firebase/`: the dedicated account backend's authentication, Firestore rules, and index configuration.
 - `vercel.json` and `pyproject.toml`: deployment and Python runtime settings.
 
-The files in `public/` are the actual website source. This repository does not need the original workspace's export/build scripts or an npm build step.
+The files in `public/` are the actual website source. This application does not need the original workspace's export/build scripts or an npm build step.
 
 ## Local preview
 
@@ -37,7 +37,9 @@ For a full-stack preview, use the official Vercel CLI (`npx vercel dev`) with Py
 
 ## Publication and configuration
 
-Source repository: https://github.com/ZixuanLydia/memory-garden (private). The `main` branch is connected to the existing Vercel `memory-garden` project. Push reviewed changes to `main` to publish through that Git connection; check the resulting deployment before considering an update live. The website remains https://memory-garden-chi.vercel.app/.
+Maintained source: [`ZixuanLydia/Shares-Mindes/final-project/source`](https://github.com/ZixuanLydia/Shares-Mindes/tree/main/final-project/source). The course repository's `main` branch is connected to the existing Vercel `memory-garden` project. Vercel uses `final-project/source` as its Root Directory and `public` as its Output Directory. Push reviewed changes to `main`, then check the resulting deployment before considering an update live. The website remains https://memory-garden-chi.vercel.app/.
+
+The course presentation page is published separately by GitHub Pages from `final-project/index.html`. Maintain the interactive application in this folder so the course source and working Vercel site use one copy of the code.
 
 The browser Firebase web configuration identifies the account project and is intentionally public. OpenAI credentials belong only in Vercel's server environment. This repository contains no private memories, account tokens, service-account keys, or local runtime database.
 
