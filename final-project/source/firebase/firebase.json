@@ -1,0 +1,16 @@
+{
+  "firestore": {
+    "database": "(default)",
+    "edition": "standard",
+    "location": "us-east4",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "emulators": {
+    "firestore": { "host": "127.0.0.1", "port": 8790, "edition": "standard" },
+    "hub": { "host": "127.0.0.1", "port": 4419 },
+    "logging": { "host": "127.0.0.1", "port": 4519 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  }
+}

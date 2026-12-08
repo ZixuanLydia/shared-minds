@@ -1,0 +1,32 @@
+# Credentials and local service state
+.env
+.env.*
+!.env.example
+.vercel/
+.firebase/
+**/*service-account*.json
+**/*serviceAccount*.json
+**/*credentials*.json
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+*-debug.log
+
+# Dependencies and generated local files
+node_modules/
+**/node_modules/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+*.db
+*.sqlite
+*.sqlite3
+*.log
+qa/
+test-results/
+playwright-report/
+browser-profile/
+private-data/

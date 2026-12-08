@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A personal glass garden for everyday memories. Plant, revisit and connect your moments, with optional account sync.">
+<title>Memory Garden · Every memory has a place</title>
+<link rel="stylesheet" href="spatial.css?v=bcbd878f2df5">
+<link rel="stylesheet" href="panel-system.css?v=bcbd878f2df5">
+<link rel="stylesheet" href="memory-account.css?v=bcbd878f2df5">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="study" data-render-state="loading" data-view-phase="garden" data-mode="garden">
+<div id="viewport"></div><div class="atmosphere" aria-hidden="true"></div>
+<header class="masthead">
+<button class="wordmark" id="home" type="button" aria-label="Return to Memory Garden" title="Back to Garden"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Memory Garden</span></button>
+<nav aria-label="Garden controls">
+<button id="sound-toggle" class="quiet-control" type="button" aria-pressed="false" aria-label="Turn on music and sound effects" title="Quiet Contemplation Meditation · NaturesEye"><svg class="sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-muted" d="m16 9 5 6m0-6-5 6"/><g class="sound-waves"><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></g></svg><span>Sound</span></button>
+<button id="body-toggle" class="quiet-control" type="button" aria-expanded="false" aria-controls="body-panel">Body</button>
+<button id="memories-toggle" class="nav-memory" type="button" aria-expanded="false" aria-controls="memories-panel">My Memories</button>
+<button id="plant-toggle" class="primary" type="button">Plant a Memory</button>
+<a id="account-signin" class="account-signin" href="login/">Sign in</a>
+<button id="account-toggle" class="account-toggle" type="button" aria-label="Open account" aria-expanded="false" aria-controls="account-panel" hidden></button>
+</nav></header>
+<section class="opening" aria-label="About Memory Garden">
+<h1>Memory<br><span>Garden</span></h1>
+<p class="opening-note">Keep your moments as flowers,<br>and discover the connections between them.</p>
+</section>
+<aside id="memories-panel" class="drawer memory-picker panel" aria-labelledby="memories-title" hidden>
+<div class="drawer-heading panel-header"><div class="panel-heading-copy"><div class="panel-title-row"><h2 id="memories-title">My Memories</h2><button id="memories-close" class="icon-button" type="button" aria-label="Close My Memories">×</button></div><p class="eyebrow panel-subtitle">Return to a moment</p></div></div>
+<div class="memory-tools"><label class="sr-only" for="memory-search">Search memories</label><input id="memory-search" type="search" placeholder="Find a memory…">
+<div class="memory-view-tools"><div class="segmented" role="group" aria-label="Memory view"><button id="view-all" type="button" aria-pressed="true">All memories</button><button id="view-timeline" type="button" aria-pressed="false">Timeline</button></div><p class="memory-total"><span id="memory-count">0</span> <span id="memory-count-label">memories</span></p></div></div>
+<div class="memory-results panel-body"><div id="memory-list" class="memory-list"></div><p id="memory-empty" class="panel-empty" role="status" hidden>No memories match your search.</p></div>
+</aside>
+<section id="plant-panel" class="drawer plant-panel panel" aria-labelledby="plant-title" hidden>
+<div class="drawer-heading panel-header"><div class="plant-heading-copy"><div class="plant-title-row"><h2 id="plant-title">Plant a Memory</h2><button id="plant-close" class="icon-button" type="button" aria-label="Close planting and keep draft">×</button></div><p class="eyebrow panel-subtitle">Give a moment a place</p></div></div>
+<form id="plant-form">
+<div class="plant-fields panel-body"><div class="thought-field">
+<label for="plant-thought">What would you like to remember?</label><textarea id="plant-thought" maxlength="800" rows="3" placeholder="A small moment from today…" required></textarea></div>
+<fieldset><legend>Choose a flower</legend><div id="species-options" class="species-options"></div></fieldset>
+<fieldset><legend>Glass color</legend><div id="color-options" class="color-options"></div></fieldset>
+<fieldset class="flower-settings"><legend>Flower settings</legend><div class="flower-settings-grid">
+<div class="flower-setting"><label for="plant-openness">Bloom <output id="plant-openness-value">55%</output></label><input id="plant-openness" type="range" min="0" max="100" value="55"></div>
+<div class="flower-setting"><label for="plant-size">Size <output id="plant-size-value">1.00</output></label><input id="plant-size" type="range" min="55" max="140" value="100"></div>
+<div class="flower-setting"><label for="plant-height">Height <output id="plant-height-value">1.70</output></label><input id="plant-height" type="range" min="90" max="240" value="170"></div>
+<div class="flower-setting"><label for="plant-tilt">Tilt <output id="plant-tilt-value">0°</output></label><input id="plant-tilt" type="range" min="0" max="60" value="0"></div>
+<div class="flower-setting"><label for="plant-yaw">Rotation <output id="plant-yaw-value">0°</output></label><input id="plant-yaw" type="range" min="-180" max="180" value="0"></div>
+<div class="flower-setting"><label for="plant-transparency">Clarity <output id="plant-transparency-value">96%</output></label><input id="plant-transparency" type="range" min="45" max="100" value="96"></div>
+</div></fieldset>
+</div><div class="plant-footer panel-footer"><p id="plant-feedback" class="field-note panel-feedback" role="status"></p>
+<button id="plant-submit" class="primary full-width" type="submit">Plant in Garden</button><button id="plant-without-ai" class="start-fresh-button ai-secondary-action" type="button" hidden>Plant without AI</button><div class="plant-secondary-action"><button id="plant-start-fresh" class="start-fresh-button" type="button" hidden>Start fresh</button></div></div>
+</form></section>
+<button id="back" class="back-button" type="button" hidden>← Back to Garden</button>
+<aside id="focus-reading" class="focus-reading panel" aria-label="Selected memory" hidden>
+<div id="focus-memory" class="memory-reading"><header class="memory-reading-heading panel-header"><h2 id="memory-title"></h2></header><div id="memory-reading-scroll" class="memory-reading-scroll panel-body" tabindex="0" aria-label="Memory content">
+<p id="memory-thought" class="memory-thought"></p>
+<p id="memory-meta" class="memory-meta"></p>
+<details id="memory-sources" class="memory-sources" hidden><summary>The original moments</summary><div id="memory-source-list"></div></details>
+<section class="memory-flower-settings" aria-labelledby="memory-settings-title"><h3 id="memory-settings-title">Flower settings</h3><p id="memory-properties" class="memory-properties"></p>
+<div class="bloom-control"><label for="bloom">Bloom <output id="bloom-value" for="bloom">100%</output></label><input id="bloom" type="range" min="0" max="100" value="100" step="1"></div></section>
+<section id="related-section" class="related-section" aria-labelledby="related-title" hidden><h3 id="related-title">Related memories</h3><p id="connection-description" class="panel-empty" role="status" hidden></p><div id="related-access" class="related-access" role="group" aria-label="Choose a memory to combine"></div></section></div>
+<footer class="memory-reading-footer panel-footer"><p id="connection-feedback" class="field-note panel-feedback" role="status"></p><button id="find-connections" class="primary full-width" type="button">Find Connections</button></footer></div>
+<form id="fusion-editor" hidden><div class="fusion-heading panel-header"><h2>A new memory</h2><p class="eyebrow panel-subtitle">Two moments, growing together</p></div><div id="fusion-fields" class="fusion-fields panel-body"><div class="fusion-field"><label for="fusion-thought">What do these moments mean together?</label><textarea id="fusion-thought" rows="5" maxlength="1200" required></textarea></div><div class="fusion-field"><label for="fusion-title">Memory title</label><input id="fusion-title" maxlength="100"></div><details class="fusion-sources-section"><summary>The original moments</summary><div id="fusion-sources" class="fusion-sources"></div></details></div><footer class="fusion-footer panel-footer"><p id="fusion-feedback" class="field-note panel-feedback" role="status"></p><button id="fusion-save" class="primary full-width" type="submit">Save as a New Memory</button><button id="fusion-retry" class="start-fresh-button ai-secondary-action" type="button" hidden>Try AI again</button><button id="fusion-separate" class="start-fresh-button" type="button">Keep exploring</button></footer></form>
+</aside>
+<div id="related-labels" class="related-labels" aria-label="Related flowers"></div>
+<section class="body-panel panel" id="body-panel" aria-labelledby="body-title" data-state="idle" data-variant="full" hidden>
+<div class="body-heading panel-header"><h2 id="body-title">Body</h2><button id="body-close" class="icon-button" type="button" aria-label="Close Body mode and stop the camera">×</button></div>
+<div class="body-content panel-body">
+<div class="body-preview" id="body-preview" hidden><video id="body-video" autoplay muted playsinline aria-label="Mirrored camera preview"></video><span id="body-preview-dot" class="body-preview-dot" aria-hidden="true" hidden></span></div>
+<p id="body-guidance" class="body-guidance">Pinch to move · Release to place</p><p id="body-status" class="field-note panel-status" role="status" aria-live="polite" aria-atomic="true">Camera is off</p></div>
+<div class="body-actions panel-footer"><button id="body-enable" class="primary full-width" type="button">Start camera</button><button id="body-pause" class="outline-button full-width" type="button" hidden>Pause camera</button></div></section>
+<div id="hand-cursor" class="hand-cursor" aria-hidden="true" hidden></div>
+<footer class="guidance"><p id="hint">Drag or swipe the background to look around · Pinch to zoom</p></footer>
+<p id="connection-hint" class="connection-hint" hidden><svg viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V22M7 17h4M27 17V22M25 17h4"/><path d="M9 17c-5-1-7-5-6-8l3 2 3-5 3 5 3-2c1 3-1 7-6 8ZM27 17c-5-1-7-5-6-8l3 2 3-5 3 5 3-2c1 3-1 7-6 8Z"/><path d="M15 4h6m-2-2 2 2-2 2"/></svg><span id="connection-hint-copy">Drag to combine</span></p>
+<div id="loading" class="loading" role="status"><span class="loading-orbit" aria-hidden="true"></span><p>Opening your memory garden…</p></div>
+<div id="error" class="error" hidden><h2>The garden could not open.</h2><p id="error-message"></p><a href="./">Reload the garden</a></div>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+</main>
+<script src="body-hand.js?v=bcbd878f2df5"></script><script src="body-detector.js?v=bcbd878f2df5"></script><script type="module" src="spatial.js?v=bcbd878f2df5"></script>
+</body></html>

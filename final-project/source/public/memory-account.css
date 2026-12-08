@@ -1,0 +1,18 @@
+.masthead nav .account-signin{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid #f1dce933;border-radius:22px;font-size:14px;font-weight:500;background:#3a293f66;white-space:nowrap}
+.masthead nav .account-signin:hover{background:#ffe0cc14;border-color:#ffe0cc66}
+.masthead nav .account-toggle{flex:0 0 44px;width:44px;padding:0;border:1px solid #f1dce944;background:#ffe0cc12}
+.account-panel{position:absolute;top:88px;right:var(--page-gutter);z-index:28;width:320px;max-height:calc(100% - 112px);display:flex;flex-direction:column;border:1px solid var(--panel-line);border-radius:var(--panel-radius);background:var(--panel-surface);box-shadow:0 12px 40px #160e2066;overflow:hidden}
+.account-panel .panel-body{overflow:auto}
+.account-panel #account-email{overflow-wrap:anywhere}
+.account-panel #account-sync{margin:0;font-size:13px;line-height:20px;color:var(--panel-secondary)}
+.account-panel #account-feedback{margin:12px 0 0}
+.account-panel #account-verify{display:inline-block;margin-top:12px;text-decoration:underline;text-underline-offset:3px;color:#ffdbc6}
+.account-panel section{margin-top:20px;padding-top:16px;border-top:1px solid var(--panel-line)}
+.account-panel section p{font-size:13px;line-height:20px;color:var(--panel-secondary);overflow-wrap:anywhere}
+.account-panel .outline-button{display:block;width:100%;min-height:44px;padding:10px 12px;border:1px solid #efcfc954;border-radius:22px;background:transparent;color:var(--panel-primary);font:inherit}
+.account-panel .outline-button:hover{background:#ffe0cc0a;border-color:#ffe0cc66}
+.account-panel article+article{margin-top:20px}
+.account-panel article button+button{margin-top:8px}
+body[data-account-switching="true"] #study{visibility:hidden}
+body[data-account-switching="true"]::after{content:"Opening your garden…";position:fixed;inset:0;display:grid;place-content:center;background:#2a1e31;color:#fff3e9;z-index:100}
+@media(max-width:1100px){.masthead nav{gap:12px}.masthead nav .account-signin{padding:0 12px}}

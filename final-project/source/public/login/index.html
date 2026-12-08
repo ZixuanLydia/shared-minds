@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sign in to your private Memory Garden with Google or email.">
+<meta name="robots" content="noindex">
+<title>Sign in · Memory Garden</title>
+<link rel="stylesheet" href="../spatial.css?v=bcbd878f2df5">
+<link rel="stylesheet" href="../panel-system.css?v=bcbd878f2df5">
+<link rel="stylesheet" href="../auth-page.css?v=bcbd878f2df5">
+</head>
+<body class="auth-page">
+<header class="auth-header">
+<a class="wordmark" href="../" aria-label="Memory Garden home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M24 25C9 19 9 5 19 5L24 9L29 5C39 5 38 19 24 25Z"/><path d="M24 25C9 19 9 5 19 5L24 9L29 5C39 5 38 19 24 25Z" transform="rotate(72 24 24)"/><path d="M24 25C9 19 9 5 19 5L24 9L29 5C39 5 38 19 24 25Z" transform="rotate(144 24 24)"/><path d="M24 25C9 19 9 5 19 5L24 9L29 5C39 5 38 19 24 25Z" transform="rotate(216 24 24)"/><path d="M24 25C9 19 9 5 19 5L24 9L29 5C39 5 38 19 24 25Z" transform="rotate(288 24 24)"/><circle cx="24" cy="24" r="3"/></svg></span><span class="brand-name">Memory Garden</span></a>
+<a class="auth-back" href="../">Back to Garden</a>
+</header>
+<main class="auth-main" id="auth-main">
+<section class="auth-card panel" aria-labelledby="auth-title" aria-busy="true">
+<header class="auth-heading panel-header"><h1 id="auth-title">Welcome back</h1><p id="auth-subtitle" class="panel-subtitle">Sign in to keep your memories across devices.</p></header>
+<div class="auth-content panel-body">
+<p id="auth-loading" class="auth-notice panel-status" role="status">Preparing sign-in…</p>
+<p id="auth-unavailable" class="auth-notice" role="status" hidden>Sign-in is not available yet. You can still explore the garden.</p>
+<p id="auth-notice" class="auth-notice" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+<div id="auth-methods">
+<button id="auth-google" class="auth-google" type="button" disabled><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.03 46.98 31.87 46.98 24.55Z"/><path fill="#FBBC05" d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.87 23.87 0 0 0 0 24c0 3.87.94 7.52 2.56 10.78l7.97-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg><span>Continue with Google</span></button>
+<div class="auth-divider" aria-hidden="true"><span>or</span></div>
+</div>
+<form id="auth-form" novalidate>
+<div class="auth-fields">
+<div class="auth-field" id="auth-email-field"><label for="auth-email">Email</label><input id="auth-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="auth-email-error"><p id="auth-email-error" class="auth-field-error" hidden></p></div>
+<div class="auth-field" id="auth-password-field"><div class="auth-label-row"><label id="auth-password-label" for="auth-password">Password</label><a id="auth-forgot" href="?mode=reset">Forgot password?</a></div><div class="auth-password-wrap"><input id="auth-password" name="password" type="password" autocomplete="current-password" required aria-describedby="auth-password-help auth-password-error"><button id="auth-password-toggle" type="button" aria-controls="auth-password" aria-label="Show password" aria-pressed="false">Show</button></div><p id="auth-password-help" class="auth-field-help" hidden>Use at least 8 characters.</p><p id="auth-password-error" class="auth-field-error" hidden></p></div>
+</div>
+<button id="auth-submit" class="primary auth-primary" type="submit" disabled>Sign in</button>
+</form>
+<section id="auth-message" class="auth-message" aria-label="Account status" hidden><p id="auth-message-copy"></p><p id="auth-message-detail" class="auth-message-detail" hidden></p><div class="auth-message-actions"><button id="auth-message-primary" class="primary auth-primary" type="button" hidden></button><button id="auth-message-secondary" class="outline-button" type="button" hidden></button><button id="auth-use-another" class="start-fresh-button" type="button" hidden>Use a different account</button></div></section>
+<noscript><p class="auth-notice">JavaScript is needed to sign in. You can still <a href="../">open the garden</a>.</p></noscript>
+</div>
+<footer class="auth-footer panel-footer"><p id="auth-switch-copy"><span id="auth-switch-label">New here?</span> <a id="auth-switch" href="?mode=signup">Create account</a></p><a class="auth-explore" href="../">Explore the garden</a></footer>
+</section>
+</main>
+<script type="module" src="../auth-page.js?v=bcbd878f2df5"></script>
+</body>
+</html>

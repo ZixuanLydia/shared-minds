@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Memory Garden, a Shared Minds final project by Zixuan Wang. Keep everyday moments as glass flowers and discover connections between them.">
+  <title>Memory Garden — Final Project</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #211b29; color: #fff2e8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1060px, calc(100% - 40px)); margin: 56px auto 72px; }
+    .eyebrow { color: #d2bfcf; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+    h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.05; margin: 18px 0; letter-spacing: -.04em; }
+    h2 { font-size: 1.6rem; margin-top: 0; }
+    p, li { line-height: 1.7; }
+    .intro { max-width: 680px; font-size: 1.2rem; color: #e1d3df; }
+    a { color: #ffdbca; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #ffdbca; outline-offset: 5px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0; }
+    .links a { display: inline-block; border: 1px solid #826d82; border-radius: 999px; padding: 12px 20px; text-decoration: none; }
+    .links .primary { background: #ffdbca; color: #342737; border-color: #ffdbca; font-weight: 650; }
+    figure { margin: 32px 0; }
+    img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid #59465c; }
+    figcaption, footer, .note { color: #cbbbcc; font-size: .9rem; line-height: 1.7; }
+    figcaption { margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 40px 0; }
+    section { padding: 28px; background: #302637; border: 1px solid #59465c; border-radius: 18px; }
+    ol { padding-left: 1.3rem; }
+    li { padding-left: 6px; margin-bottom: 8px; }
+    footer { margin-top: 40px; padding-top: 24px; border-top: 1px solid #59465c; }
+    @media (max-width: 650px) { main { margin-top: 32px; } .grid { grid-template-columns: 1fr; } section { padding: 22px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Shared Minds · Final Project · Zixuan Wang</p>
+      <h1>Memory Garden</h1>
+      <p class="intro">Keep your moments as glass flowers, and discover the connections between them.</p>
+      <nav class="links" aria-label="Project resources">
+        <a class="primary" href="https://memory-garden-chi.vercel.app/">Open the working project ↗</a>
+        <a href="https://github.com/ZixuanLydia/Shares-Mindes/blob/secret-garden-v1/final-project/README.md">Read documentation</a>
+        <a href="https://github.com/ZixuanLydia/Shares-Mindes/tree/secret-garden-v1/final-project/source">Browse source code</a>
+      </nav>
+    </header>
+    <figure>
+      <img src="assets/garden-overview.jpg" width="1280" height="720" alt="An interactive garden of glass flowers among soft purple botanical forms">
+      <figcaption>The garden overview with example flowers.</figcaption>
+    </figure>
+    <div class="grid">
+      <section>
+        <h2>What it is</h2>
+        <p>A personal 3D space for everyday memories. Plant a written moment as a flower, revisit it, and explore connections with other moments. AI can suggest a title or a combined reflection, which you can edit before saving.</p>
+      </section>
+      <section>
+        <h2>Why I made it</h2>
+        <p>I wanted to explore a more personal way to revisit everyday moments: a garden that invites people to pause, notice details, and consider how experiences relate to one another.</p>
+      </section>
+    </div>
+    <section>
+      <h2>Try the experience</h2>
+      <ol>
+        <li>Open the working project as a guest and plant an example memory.</li>
+        <li>Choose a flower and glass color, then open the flower to read the moment.</li>
+        <li>Find connections and combine two memories. Review the words before saving.</li>
+        <li>Optionally enable Sound or Body gestures, or sign in to sync a private garden.</li>
+      </ol>
+      <p class="note">Guest memories stay in the current browser. Account sync is optional. Camera access starts only when requested.</p>
+    </section>
+    <figure>
+      <img src="assets/connections-and-body-demo.jpg" width="1512" height="830" loading="lazy" alt="A sample memory, related flowers, and a compact Body hand interaction panel">
+      <figcaption>Sample memories and related flowers. The Body panel in this screenshot shows a recorded hand demonstration.</figcaption>
+    </figure>
+    <section>
+      <h2>How it works</h2>
+      <p>The browser renders the garden with Three.js and optional hand tracking. Python API routes on Vercel provide AI suggestions. Firebase Authentication and Cloud Firestore support optional private account sync. The course source snapshot includes the browser code, API routes, backend configuration, and asset notices.</p>
+      <p><a href="https://github.com/ZixuanLydia/Shares-Mindes/blob/secret-garden-v1/final-project/README.md">Read the full project documentation and local preview instructions →</a></p>
+    </section>
+    <footer>
+      <p>Course submission · December 8, 2026 · <a href="https://github.com/ZixuanLydia/Shares-Mindes">Back to the course repository</a></p>
+      <p>The working website remains on Vercel. This page presents the project and its submitted source snapshot. Third-party assets retain their original notices and licenses.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,74 @@
+rules_version = '2';
+
+// Assumed data model:
+// /users/{userId}/memories/{memoryId}
+//   memoryId: a single segment prefixed with "m_", up to 1500 UTF-8 bytes.
+//   version: integer 1 (required, immutable).
+//   ownerUid: authenticated user's UID (required, immutable, 1..128 chars).
+//   recordJSON: complete memory JSON (required, 2..512000 UTF-8 bytes).
+//   revision: integer 1..2147483647; create at 1, update by exactly +1.
+//   updatedAt: server timestamp equal to the write's request.time.
+// The nested JSON is opaque to Rules. The client validates and normalizes it
+// on both reads and writes. Its author and source authors are provenance,
+// never authorization. There are intentionally no parent profile documents.
+// Only verified account owners can access their memory collection. No delete
+// flow is implemented; deletes and all other paths are denied.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isOwner(userId) && request.auth.token.email_verified == true;
+    }
+
+    function validMemoryId(memoryId) {
+      return memoryId is string && memoryId.matches('m_.+') &&
+        memoryId.toUtf8().size() <= 1500;
+    }
+
+    function uidUnchanged(userId) {
+      return request.resource.data.ownerUid == userId &&
+        request.resource.data.ownerUid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return request.resource.data.ownerUid == resource.data.ownerUid;
+    }
+
+    function isValidMemory(data) {
+      return data.keys().hasAll(['version', 'ownerUid', 'recordJSON', 'revision', 'updatedAt']) &&
+        data.keys().hasOnly(['version', 'ownerUid', 'recordJSON', 'revision', 'updatedAt']) &&
+        data.version is int && data.version == 1 &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        data.recordJSON is string && data.recordJSON.toUtf8().size() >= 2 &&
+        data.recordJSON.toUtf8().size() <= 512000 &&
+        data.revision is int && data.revision >= 1 && data.revision <= 2147483647 &&
+        data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    match /users/{userId}/memories/{memoryId} {
+      // Path ownership also permits the owner to read a nonexistent document
+      // before a create transaction. It does not expose other user collections.
+      allow read: if isVerifiedOwner(userId);
+      allow create: if isVerifiedOwner(userId) && validMemoryId(memoryId) &&
+        isValidMemory(request.resource.data) && uidUnchanged(userId) &&
+        request.resource.data.revision == 1;
+      allow update: if isVerifiedOwner(userId) && validMemoryId(memoryId) &&
+        isValidMemory(request.resource.data) && uidUnchanged(userId) && uidNotModified() &&
+        request.resource.data.version == resource.data.version &&
+        request.resource.data.revision == resource.data.revision + 1;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

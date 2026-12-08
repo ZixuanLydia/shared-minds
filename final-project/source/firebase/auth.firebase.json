@@ -1,0 +1,16 @@
+{
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Memory Garden",
+        "supportEmail": "your-email@example.com",
+        "authorizedRedirectUris": [
+          "https://memory-garden-accounts-zx1208.firebaseapp.com/__/auth/handler",
+          "https://memory-garden-chi.vercel.app",
+          "http://localhost"
+        ]
+      }
+    }
+  }
+}
