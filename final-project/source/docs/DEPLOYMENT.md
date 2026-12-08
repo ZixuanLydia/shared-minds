@@ -6,12 +6,12 @@
 - Vercel project: `memory-garden`
 - Vercel project ID: `prj_Z8SOMFcMNCRwMued4RlqQASWKlsD`
 - Vercel team ID: `team_H661ueSKREU4VBmwmHyj30hl`
-- Source repository: `ZixuanLydia/Shares-Mindes`
+- Source repository: `ZixuanLydia/shared-minds`
 - Production branch: `main`
 - Root Directory: `final-project/source`
 - Output Directory: `public`
 
-The existing Vercel project is connected to `ZixuanLydia/Shares-Mindes`. Publish reviewed changes in `final-project/source/` by pushing to the repository's `main` branch, then verify that Vercel's production deployment references the same commit and the canonical website serves the expected files. Keep the current domain and server environment. The course source and working application use this same maintained folder.
+The existing Vercel project is connected to `ZixuanLydia/shared-minds`. Publish reviewed changes in `final-project/source/` by pushing to the repository's `main` branch, then verify that Vercel's production deployment references the same commit and the canonical website serves the expected files. Keep the current domain and server environment. The course source and working application use this same maintained folder.
 
 Use **`final-project/source`** as Vercel's Root Directory, relative to the course repository root. Framework is **Other** (`null`), Output Directory is **`public`**, and no frontend install/build command is required. The `vercel.json` in that application directory includes the three Python functions under `api/ai/`; do not deploy only `public/` when AI generation is needed. Python is constrained to 3.12 by `pyproject.toml` and has no third-party runtime dependencies.
 

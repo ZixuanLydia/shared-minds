@@ -20,7 +20,7 @@ Private draft: users/{uid}/week05. Public stories: social05/stories/{uid}. Repli
 
 Week 5 rules were published on October 5, 2026. Twenty-three live checks using two separate anonymous identities passed, including private-save isolation, public discovery, replies, ownership, invalid writes, and hide/republish behavior. Six local tests also pass. See FIREBASE-SETUP.md. No new account or billing upgrade.
 
-[Open the editor](https://zixuanlydia.github.io/Shares-Mindes/week-05/) · [Explore stories](https://zixuanlydia.github.io/Shares-Mindes/week-05/community.html)
+[Open the editor](https://zixuanlydia.github.io/shared-minds/week-05/) · [Explore stories](https://zixuanlydia.github.io/shared-minds/week-05/community.html)
 
 Combined rules preserve Week 4, add owner-only writes, payload bounds, server timestamps and limited list queries. Client validation restricts images to built-in files or embedded raster images; names/replies render as text, not HTML.
 

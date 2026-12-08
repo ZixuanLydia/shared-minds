@@ -37,7 +37,7 @@ For a full-stack preview, use the official Vercel CLI (`npx vercel dev`) with Py
 
 ## Publication and configuration
 
-Maintained source: [`ZixuanLydia/Shares-Mindes/final-project/source`](https://github.com/ZixuanLydia/Shares-Mindes/tree/main/final-project/source). The course repository's `main` branch is connected to the existing Vercel `memory-garden` project. Vercel uses `final-project/source` as its Root Directory and `public` as its Output Directory. Push reviewed changes to `main`, then check the resulting deployment before considering an update live. The website remains https://memory-garden-chi.vercel.app/.
+Maintained source: [`ZixuanLydia/shared-minds/final-project/source`](https://github.com/ZixuanLydia/shared-minds/tree/main/final-project/source). The course repository's `main` branch is connected to the existing Vercel `memory-garden` project. Vercel uses `final-project/source` as its Root Directory and `public` as its Output Directory. Push reviewed changes to `main`, then check the resulting deployment before considering an update live. The website remains https://memory-garden-chi.vercel.app/.
 
 The course presentation page is published separately by GitHub Pages from `final-project/index.html`. Maintain the interactive application in this folder so the course source and working Vercel site use one copy of the code.
 

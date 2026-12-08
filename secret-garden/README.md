@@ -2,7 +2,7 @@
 
 **A Garden of Shared Thoughts** is a desktop interaction project for NYU ITP Shared Minds. Plant a thought as a glass flower, shape its bloom with your hand, and explore connections through camera movement, gathering flowers, two-color fusion, and growth replay.
 
-**[Open the Secret Garden public demo](https://zixuanlydia.github.io/Shares-Mindes/secret-garden/).** The GitHub Pages release is a single-user desktop browser experience with localStorage, local hand tracking, semantic discovery, and flower fusion. Each browser keeps its own garden; the public demo has no shared cloud backend. Viewing the HTML in GitHub's file viewer still displays source code.
+**[Open the Secret Garden public demo](https://zixuanlydia.github.io/shared-minds/secret-garden/).** The GitHub Pages release is a single-user desktop browser experience with localStorage, local hand tracking, semantic discovery, and flower fusion. Each browser keeps its own garden; the public demo has no shared cloud backend. Viewing the HTML in GitHub's file viewer still displays source code.
 
 ## Run locally
 

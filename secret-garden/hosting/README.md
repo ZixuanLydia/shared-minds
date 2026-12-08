@@ -29,4 +29,4 @@ The configuration has no wildcard rewrite, no public API, and no restrictive exe
 
 **Hosting alone publishes the single-user browser experience.** Its localStorage, planting, focus, Body, history, and semantic interactions remain available. The existing cross-device shared garden uses a local Python/SQLite service; making it work across the internet requires a separate cloud data integration or a hosted API. The hosting package does not migrate or publish existing local flowers automatically.
 
-The public browser demo is published separately through the existing GitHub Pages site at https://zixuanlydia.github.io/Shares-Mindes/secret-garden/. This Firebase preparation does not change that site or certify all course requirements.
+The public browser demo is published separately through the existing GitHub Pages site at https://zixuanlydia.github.io/shared-minds/secret-garden/. This Firebase preparation does not change that site or certify all course requirements.

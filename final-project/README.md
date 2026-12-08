@@ -2,7 +2,7 @@
 
 NYU ITP / IMA · Shared Minds · Zixuan Wang
 
-**[Open the working project](https://memory-garden-chi.vercel.app/)** · [Project page](https://zixuanlydia.github.io/Shares-Mindes/final-project/) · [Source code](source/)
+**[Open the working project](https://memory-garden-chi.vercel.app/)** · [Project page](https://zixuanlydia.github.io/shared-minds/final-project/) · [Source code](source/)
 
 ## What it is
 

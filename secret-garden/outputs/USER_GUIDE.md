@@ -2,7 +2,7 @@
 
 Secret Garden is a desktop prototype for NYU ITP Shared Minds. Each thought becomes a glass flower that can bloom, move, connect with other flowers, and retain a history.
 
-**[Open the Secret Garden public demo](https://zixuanlydia.github.io/Shares-Mindes/secret-garden/).** The GitHub Pages release supports planting, local hand tracking, semantic connections, fusion, and growth replay in a desktop browser. Flowers stay in that browser's localStorage; other online visitors do not share the same garden. A GitHub HTML file view shows source code rather than the interactive page.
+**[Open the Secret Garden public demo](https://zixuanlydia.github.io/shared-minds/secret-garden/).** The GitHub Pages release supports planting, local hand tracking, semantic connections, fusion, and growth replay in a desktop browser. Flowers stay in that browser's localStorage; other online visitors do not share the same garden. A GitHub HTML file view shows source code rather than the interactive page.
 
 ## Start the local garden
 
