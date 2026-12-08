@@ -1,6 +1,7 @@
 import {newStory, scene, normalizeStory, fromWeek3, moveScene, clamp, MAX_SCENES, MAX_PIECES, MAX_BYTES} from './story.js';
 import {connectCloud} from './social-cloud.js';
 const $ = id => document.getElementById(id);
+// Keep legacy storage keys so existing Shared Minds drafts and imports remain available.
 const KEY = 'share-mind-small-pieces-week05-v2';
 let story = newStory(), active = 0, selected = null, removed = null, removedScene = null;
 let saveTimer, playTimer, playing = false, uploading = false, cloudBusy = false, cloud = null, savedCloudJSON = null;

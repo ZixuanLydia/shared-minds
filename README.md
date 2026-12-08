@@ -1,7 +1,9 @@
-# Shares Mindes
+# Shared Minds
 
 
-Weekly projects and experiments for the Shares Mindes course.
+Weekly projects and experiments for the Shared Minds course.
+
+The course display name is **Shared Minds**. The existing repository slug `Shares-Mindes` and fixed Firebase project ID `shared-mindes` are retained so existing website links and backend connections continue to work.
 
 
 ## Projects

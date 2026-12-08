@@ -23,7 +23,7 @@ Open `http://127.0.0.1:8855/`. The November 25 preview passed planting, 60% bloo
 
 ## Resume publication
 
-After the owner completes Firebase's account verification, confirm access to the existing `shared-mindes` project and select a separate Hosting site for Secret Garden. The configuration requires the explicit `secret-garden` Hosting target; it does not choose or overwrite the project's default site. Associate that target with the confirmed site before publishing. Use Hosting-only publication so existing database rules and earlier assignments are preserved.
+After the owner completes Firebase's account verification, confirm access to the existing **Shared Minds - Course** Firebase project (`shared-mindes`) and select a separate Hosting site for Secret Garden. The configuration requires the explicit `secret-garden` Hosting target; it does not choose or overwrite the project's default site. Associate that target with the confirmed site before publishing. Use Hosting-only publication so existing database rules and earlier assignments are preserved.
 
 The configuration has no wildcard rewrite, no public API, and no restrictive execution headers. HTML revalidates on each visit; model and license files cache for one hour.
 

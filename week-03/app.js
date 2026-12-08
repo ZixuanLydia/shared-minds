@@ -1,4 +1,5 @@
 const $=id=>document.getElementById(id);
+// Keep this legacy storage key so existing Shared Minds collages remain available.
 const KEY='share-mind-small-pieces-v1';
 let state={version:1,title:'',items:[]},selected=null,removed=null,saveTimer;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));

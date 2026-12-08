@@ -27,7 +27,7 @@ Do not commit `.env*`, `.vercel/`, `.firebase/`, Firebase CLI caches, service-ac
 
 ## Dedicated account backend
 
-- Firebase project: `memory-garden-accounts-zx1208`
+- Firebase project: **Shared Minds - Memory Garden** (`memory-garden-accounts-zx1208`)
 - Firestore database: `(default)`, Standard edition, `us-east4`
 - Authentication: Google and email/password
 

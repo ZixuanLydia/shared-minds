@@ -1,4 +1,5 @@
 // Public Firebase Web app identifiers. Access is enforced by Authentication and database rules.
+// Console display name: Shared Minds - Course. Keep the fixed project ID and endpoints below unchanged.
 // Never put a service-account key, password, or private key here.
 export const firebaseConfig = {
   apiKey: 'AIzaSyBE8X5kuqXyxYqXO3pqE7wxqaKbYY56cxw',

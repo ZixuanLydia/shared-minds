@@ -10,7 +10,7 @@ The Week 4 draft saves locally under a separate storage key. Export/import JSON 
 
 ## Firebase status
 
-**Connected and tested on September 28, 2026.** The `shared-mindes` project uses Anonymous Authentication and Realtime Database with the supplied access rules. Live tests passed for save/load, public snapshot reading, and denial of unauthenticated/other-user access to private stories and share writes. Setup notes: [FIREBASE-SETUP.md](FIREBASE-SETUP.md).
+**Connected and tested on September 28, 2026.** The **Shared Minds - Course** Firebase project (`shared-mindes`) uses Anonymous Authentication and Realtime Database with the supplied access rules. Live tests passed for save/load, public snapshot reading, and denial of unauthenticated/other-user access to private stories and share writes. Setup notes: [FIREBASE-SETUP.md](FIREBASE-SETUP.md).
 
 Sharing was also tested end-to-end: play all three scenes, disable the link (new reads are denied), and re-enable the same link. Local tests: `node --test week-04/story.test.mjs week-04/share.test.mjs`.
 

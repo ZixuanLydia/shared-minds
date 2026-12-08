@@ -1,6 +1,6 @@
 # Week 5 Firebase setup
 
-Use the existing shared-mindes project. Do not recreate it or alter Week 4.
+Use the existing **Shared Minds - Course** Firebase project (fixed project ID: `shared-mindes`). Do not recreate it or alter Week 4.
 
 1. Compare database.rules.json to deployed rules. It retains all Week 4 subtrees and adds users/{uid}/week05 and social05.
 2. With owner approval, paste the combined rules into Realtime Database → Rules and publish. Root read/write remain false. Only explicitly published stories and replies become public.

@@ -174,7 +174,7 @@ Keep **body-assets** and **semantic-assets** with the HTML. They provide real lo
 
 ### GitHub submission and live access
 
-The project source is uploaded under `secret-garden` on the `secret-garden-v1` branch of [Shares-Mindes](https://github.com/ZixuanLydia/Shares-Mindes). That branch is the repository's default source view, alongside the earlier assignments. The public demo is available through the existing GitHub Pages route at **[Secret Garden](https://zixuanlydia.github.io/Shares-Mindes/secret-garden/)**.
+The project source is uploaded under `secret-garden` on the `main` branch of [Shared Minds](https://github.com/ZixuanLydia/Shares-Mindes). The `main` branch is the repository's default source view, alongside the earlier assignments and the maintained Memory Garden final project. The public demo is available through the existing GitHub Pages route at **[Secret Garden](https://zixuanlydia.github.io/Shares-Mindes/secret-garden/)**.
 
 A teacher can open the public demo directly, browse the source, English instructions, audit, and screenshots on GitHub, or download the project for local shared use. Opening an HTML file in GitHub's file viewer displays source; it does not launch the interactive garden. Public-demo records stay in the visitor's browser and do not synchronize with other visitors or the local SQLite service.
 

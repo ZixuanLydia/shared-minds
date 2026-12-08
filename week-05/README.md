@@ -24,6 +24,6 @@ Week 5 rules were published on October 5, 2026. Twenty-three live checks using t
 
 Combined rules preserve Week 4, add owner-only writes, payload bounds, server timestamps and limited list queries. Client validation restricts images to built-in files or embedded raster images; names/replies render as text, not HTML.
 
-Run python3 -m http.server 8000 from share-mind and open http://127.0.0.1:8000/week-05/. Test: node --test week-05/story.test.mjs week-05/social.test.mjs.
+Run python3 -m http.server 8000 from the repository root and open http://127.0.0.1:8000/week-05/. Test: node --test week-05/story.test.mjs week-05/social.test.mjs.
 
 Limits: 6 scenes, 12 pieces/scene, private JSON 3 MB, public snapshot 500 KB, latest 20 stories/replies. Classroom prototype: no moderation/reporting, rate limiting, App Check, full pagination, real-time subscriptions or account recovery. Review these before wider public use. No live AI call; image materials generated in advance.
